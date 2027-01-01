@@ -11,6 +11,8 @@
     <AssemblyName>DragCameraPlugin</AssemblyName>
     <RootNamespace>DragCameraPlugin</RootNamespace>
     <Version>0.6.2</Version>
+    <!-- DLL のバージョンに「+コミット番号」を付けず、リリースのバージョンとそろえる -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Authors>bluemistel</Authors>
     <Product>ドラッグカメラ</Product>
     <Description>プレビューのドラッグでカメラを動かす YMM4 映像エフェクト</Description>
