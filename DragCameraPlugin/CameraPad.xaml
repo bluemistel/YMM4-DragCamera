@@ -1,0 +1,45 @@
+<UserControl x:Class="DragCameraPlugin.CameraPad"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:YukkuriMovieMaker.Controls;assembly=YukkuriMovieMaker.Plugin">
+    <StackPanel Margin="0,2">
+        <Border x:Name="PadArea" Height="98" Cursor="SizeAll" BorderThickness="1"
+                Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
+                BorderBrush="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}">
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"
+                       Foreground="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}">
+                <Run Text="プレビューを右ドラッグ：回り込み"/><LineBreak/>
+                <Run Text="Shift + 右ドラッグ：平行移動"/><LineBreak/>
+                <Run Text="Ctrl + 右ドラッグ：前後に移動"/><LineBreak/>
+                <Run Text="Alt + 右ドラッグ：傾き"/><LineBreak/>
+                <Run Text="ドラッグ中に Shift：1軸に固定"/>
+            </TextBlock>
+        </Border>
+        <CheckBox x:Name="AutoKeyFrameCheckBox" Margin="0,6,0,2" Content="中間点を自動で追加" IsThreeState="False"
+                  ToolTip="カメラを動かすと、再生位置に中間点を追加します"
+                  VerticalContentAlignment="Center" Click="AutoKeyFrameCheckBox_Click"
+                  IsChecked="{Binding IsAutoKeyFrame, Mode=OneWay}"
+                  Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+        <DockPanel Margin="0,4,0,0">
+            <TextBlock Text="動きの種類" VerticalAlignment="Center" Margin="0,0,8,0"
+                       Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+            <controls:DropDownButton x:Name="MotionTypeButton" Padding="8,2" HorizontalContentAlignment="Stretch"
+                    ToolTip="カメラを動かしたときに付く動きの種類を選びます">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="▼" FontSize="9" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                    <TextBlock x:Name="MotionTypeText" TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
+            </controls:DropDownButton>
+        </DockPanel>
+        <CheckBox x:Name="SharedMotionTypeCheckBox" Margin="0,6,0,2" Content="動きの種類を一括で割り当て" IsThreeState="False"
+                  ToolTip="種類を選ぶと、動きのあるカメラの項目すべてに割り当てます。オフのときは、新しく動きが付く項目だけに割り当てます"
+                  VerticalContentAlignment="Center" Click="SharedMotionTypeCheckBox_Click"
+                  IsChecked="{Binding IsMotionTypeShared, Mode=OneWay}"
+                  Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+        <DockPanel Margin="0,4,0,0">
+            <Button x:Name="ResetButton" DockPanel.Dock="Right" Content="カメラをリセット" ToolTip="カメラの値を初期値に戻し、動きをなくします" Padding="8,2" Click="ResetButton_Click"/>
+            <TextBlock x:Name="TargetText" VerticalAlignment="Center"
+                       Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+        </DockPanel>
+    </StackPanel>
+</UserControl>

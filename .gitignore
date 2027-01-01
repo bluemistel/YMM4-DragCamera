@@ -1,0 +1,15 @@
+# ビルド
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+.vs/
+*.log
+
+# 配布用のファイル
+publish/
+*.ymme
+
+# 動作確認用の YMM4 プロジェクト
+test/
+*.ymmp
